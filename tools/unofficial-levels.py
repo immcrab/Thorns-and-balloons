@@ -104,26 +104,38 @@ background:rgba(120,20,150,.92);color:#fff;text-align:center}}
 <div id="unofficialBadge"><span>UNOFFICIAL LEVEL {n} &mdash; fan-added mirror level, not part of the original Thorn&nbsp;and&nbsp;Balloons game.</span><a href="../../unofficial.html">Level list</a></div>
 <noscript><div id="notSupportedWrap"><h2 id="notSupportedTitle">This content requires JavaScript</h2>
 <p class="notSupportedMessage">JavaScript appears to be disabled. Please enable it to view this content.</p></div></noscript>
-<script>
-(function(){{
-  var reloaded = false;
-  try {{ reloaded = sessionStorage.getItem("unofficial-reload-{n}") === "1"; }} catch (e) {{}}
-  if ("serviceWorker" in navigator) {{
-    navigator.serviceWorker.register("../../sw.js", {{ scope: "../../" }}).then(function () {{
-      return navigator.serviceWorker.ready;
-    }}).then(function () {{
-      if (!navigator.serviceWorker.controller && !reloaded) {{
-        try {{ sessionStorage.setItem("unofficial-reload-{n}", "1"); }} catch (e) {{}}
-        location.reload();
-      }}
-    }}).catch(function () {{}});
-  }}
-}})();
+<script type="module">
+// The level's data.json is produced by ../../sw.js, so the game must not boot
+// until this page is controlled by that service worker.
+async function controlled() {{
+  if (!("serviceWorker" in navigator)) return;
+  try {{
+    await navigator.serviceWorker.register("../../sw.js", {{ scope: "../../" }});
+    await navigator.serviceWorker.ready;
+    if (navigator.serviceWorker.controller) return;
+    await new Promise(function (resolve) {{
+      var done = false, finish = function () {{ if (!done) {{ done = true; resolve(); }} }};
+      navigator.serviceWorker.addEventListener("controllerchange", finish);
+      setTimeout(finish, 4000);
+    }});
+  }} catch (e) {{ console.warn("service worker unavailable", e); }}
+}}
+function load(src, module) {{
+  return new Promise(function (resolve) {{
+    var s = document.createElement("script");
+    s.src = src;
+    if (module) s.type = "module";
+    s.onload = resolve;
+    s.onerror = resolve;
+    document.body.appendChild(s);
+  }});
+}}
+await controlled();
+await load("../../scripts/modernjscheck.js");
+await load("../../scripts/supportcheck.js");
+await load("../../scripts/offlineclient.js", true);
+await load("../../scripts/main.js", true);
 </script>
-<script src="../../scripts/modernjscheck.js"></script>
-<script src="../../scripts/supportcheck.js"></script>
-<script src="../../scripts/offlineclient.js" type="module"></script>
-<script src="../../scripts/main.js" type="module"></script>
 </body>
 </html>
 """
