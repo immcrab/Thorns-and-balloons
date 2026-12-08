@@ -60,7 +60,7 @@ def build_levels(original: dict, count: int) -> list:
 
 
 PATCH_HEAD = r'''const SCOPE_PATH=new URL(self.registration.scope).pathname;const UNOFFICIAL_RE=/^unofficial\/(\d{1,3})\/(.+)$/;
-async function HandleUnofficialResource(rest,level,request){if(rest==="data.json"){const res=await fetch(SCOPE_PATH+"data.json",{cache:"no-store"});if(!res.ok)return res;const data=await res.json();data.project[1]=String(level);return new Response(JSON.stringify(data),{headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}})}return fetch(SCOPE_PATH+rest)}
+async function HandleUnofficialResource(rest,level,request){if(rest==="data.json"){const res=await fetch(SCOPE_PATH+"data.json",{cache:"no-store"});if(!res.ok)return res;const data=await res.json();const name=String(level);data.project[1]=name;const lays=data.project[5];const idx=lays.findIndex(l=>l[0]===name);if(idx>0){const lay=lays.splice(idx,1)[0];lays.unshift(lay)}return new Response(JSON.stringify(data),{headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}})}return fetch(SCOPE_PATH+rest)}
 '''
 
 PATCH_FETCH_OLD = 'const doUpdateCheck=event.request.mode==="navigate";'
