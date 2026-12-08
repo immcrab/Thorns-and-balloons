@@ -5,9 +5,8 @@
 <title>Unofficial level 91 - Thorn and Balloons</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
 <meta name="robots" content="noindex">
-<link rel="manifest" href="../../appmanifest.json">
-<link rel="icon" type="image/png" href="../../icons/icon-512.png">
-<link rel="stylesheet" href="../../style.css">
+<link rel="icon" type="image/png" href="/_verify/icons/icon-512.png">
+<link rel="stylesheet" href="/_verify/style.css">
 <style>
 #unofficialBadge{position:fixed;top:0;left:0;right:0;z-index:2147483647;display:flex;gap:.6em;align-items:center;justify-content:center;
 padding:.45em .8em;font:600 13px/1.35 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
@@ -16,40 +15,12 @@ background:rgba(120,20,150,.92);color:#fff;text-align:center}
 </style>
 </head>
 <body>
-<div id="unofficialBadge"><span>UNOFFICIAL LEVEL 91 &mdash; fan-added mirror level, not part of the original Thorn&nbsp;and&nbsp;Balloons game.</span><a href="../../unofficial.html">Level list</a></div>
+<div id="unofficialBadge"><span>UNOFFICIAL LEVEL 91 &mdash; fan-added mirror level, not part of the original Thorn&nbsp;and&nbsp;Balloons game.</span><a href="/_verify/unofficial.html">Level list</a></div>
 <noscript><div id="notSupportedWrap"><h2 id="notSupportedTitle">This content requires JavaScript</h2>
 <p class="notSupportedMessage">JavaScript appears to be disabled. Please enable it to view this content.</p></div></noscript>
-<script type="module">
-// The level's data.json is produced by ../../sw.js, so the game must not boot
-// until this page is controlled by that service worker.
-async function controlled() {
-  if (!("serviceWorker" in navigator)) return;
-  try {
-    await navigator.serviceWorker.register("../../sw.js", { scope: "../../" });
-    await navigator.serviceWorker.ready;
-    if (navigator.serviceWorker.controller) return;
-    await new Promise(function (resolve) {
-      var done = false, finish = function () { if (!done) { done = true; resolve(); } };
-      navigator.serviceWorker.addEventListener("controllerchange", finish);
-      setTimeout(finish, 4000);
-    });
-  } catch (e) { console.warn("service worker unavailable", e); }
-}
-function load(src, module) {
-  return new Promise(function (resolve) {
-    var s = document.createElement("script");
-    s.src = src;
-    if (module) s.type = "module";
-    s.onload = resolve;
-    s.onerror = resolve;
-    document.body.appendChild(s);
-  });
-}
-await controlled();
-await load("../../scripts/modernjscheck.js");
-await load("../../scripts/supportcheck.js");
-await load("../../scripts/offlineclient.js", true);
-await load("../../scripts/main.js", true);
-</script>
+<script src="/_verify/scripts/modernjscheck.js"></script>
+<script src="/_verify/scripts/supportcheck.js"></script>
+<script src="/_verify/scripts/offlineclient.js" type="module"></script>
+<script src="/_verify/scripts/main.js" type="module"></script>
 </body>
 </html>
