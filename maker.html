@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Level maker — Thorn and Balloons (fan-made)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Build your own Thorn and Balloons levels with the game's balloons, walls and spikes. Your levels stay in this browser and only you can see them.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="icons/icon-512.png">
+<link rel="stylesheet" href="fan.css">
+</head>
+<body>
+
+<header class="game-topbar">
+  <div class="wrap game-topbar-inner">
+    <a class="icon-btn top-home" href="./" aria-label="Back to the original game" title="Original game">
+      <img data-ui="back" alt="">
+    </a>
+    <a class="brand" href="ai-levels.html" aria-label="Thorn and Balloons fan levels">
+      <img class="brand-title" data-ui="title" alt="Thorn and Balloons">
+      <span class="brand-tag">Fan level studio</span>
+    </a>
+    <nav class="topnav" aria-label="Main">
+      <a href="ai-levels.html">AI levels</a>
+      <a href="maker.html" aria-current="page">Level maker</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap maker-screen">
+  <div class="maker-titlebar">
+    <div class="board" data-ui="board" aria-hidden="true"><span>LEVEL MAKER</span></div>
+    <div class="maker-title-copy">
+      <span class="badge badge-you">Made by you</span>
+      <h1>Build a level</h1>
+      <p>
+        Use the game's balloons, walls, spikes and background art. Test with one thorn,
+        then save it. <strong>Your levels stay in this browser.</strong> Only you can see them.
+      </p>
+    </div>
+    <a class="gbtn gbtn-light" href="ai-levels.html">AI levels</a>
+  </div>
+
+  <div class="maker-layout">
+    <!-- ============ tools ============ -->
+    <aside class="maker-tools" aria-label="Level tools">
+      <div class="panel">
+        <h2>Tools</h2>
+        <div class="panel-body">
+          <div class="tool-grid" id="tools" role="group" aria-label="Tool">
+            <button class="tool" type="button" data-tool="select" aria-pressed="false"><span class="ico" aria-hidden="true">↖</span>Select</button>
+            <button class="tool" type="button" data-tool="balloon" aria-pressed="true"><span class="ico" aria-hidden="true" data-art="balloon"></span>Balloon</button>
+            <button class="tool" type="button" data-tool="wall" aria-pressed="false"><span class="ico" aria-hidden="true" data-art="wall"></span>Wall</button>
+            <button class="tool" type="button" data-tool="spike" aria-pressed="false"><span class="ico" aria-hidden="true" data-art="spike"></span>Spike</button>
+            <button class="tool" type="button" data-tool="launcher" aria-pressed="false"><span class="ico" aria-hidden="true" data-art="launcher"></span>Launch spot</button>
+            <button class="tool" type="button" data-tool="eraser" aria-pressed="false"><span class="ico" aria-hidden="true">⌫</span>Eraser</button>
+          </div>
+
+          <div class="tool-group">
+            <h3>Balloon colour</h3>
+            <div class="swatches" id="balloonColors" role="group" aria-label="Balloon colour"></div>
+            <div class="size-row" id="balloonSizes" role="group" aria-label="Balloon size"></div>
+          </div>
+
+          <div class="tool-group">
+            <h3>Level theme</h3>
+            <div class="swatches" id="themes" role="group" aria-label="Level theme"></div>
+          </div>
+
+          <div class="tool-group">
+            <h3>Helpers</h3>
+            <div class="toggle-row">
+              <button class="toggle" type="button" id="gridToggle" aria-pressed="true">Grid</button>
+              <button class="toggle" type="button" id="snapToggle" aria-pressed="true">Snap</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Selected object</h2>
+        <div class="panel-body" id="inspector">
+          <p class="inspector-empty">Use the Select tool, then click a balloon, wall or spike to change it here.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============ editor ============ -->
+    <section class="maker-center" aria-label="Level editor">
+      <div class="editor-wrap">
+        <div class="editor-toolbar">
+          <button class="btn btn-primary btn-play" type="button" id="playBtn">
+            <img class="inline-icon" data-ui="play" alt="">
+            <span id="playBtnLabel">Test play</span>
+          </button>
+          <button class="btn" type="button" id="saveBtn">Save</button>
+          <button class="btn btn-icon" type="button" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
+          <button class="btn btn-icon" type="button" id="redoBtn" title="Redo (Ctrl+Y)" aria-label="Redo">↷</button>
+          <button class="btn btn-icon" type="button" id="dupBtn" title="Duplicate selected (Ctrl+D)" aria-label="Duplicate selected">⧉</button>
+          <button class="btn btn-icon" type="button" id="delBtn" title="Delete selected (Delete)" aria-label="Delete selected">✕</button>
+          <span class="spacer"></span>
+          <button class="btn" type="button" id="newBtn">New</button>
+          <button class="btn" type="button" id="ioBtn">Export / import</button>
+        </div>
+
+        <div class="test-bar" id="playHud" hidden>
+          <span class="badge badge-you">MADE BY YOU</span>
+          <span class="hud-chip"><span class="balloon-dot" aria-hidden="true"></span><span id="playLeft">0 balloons</span></span>
+          <span class="test-bar-note">Test play · drag to aim, release to fire</span>
+          <span class="test-bar-actions">
+            <button class="icon-btn small" type="button" id="hudRetry" aria-label="Restart test" title="Restart test">
+              <img data-ui="refresh" alt="">
+            </button>
+            <button class="icon-btn small" type="button" id="hudMute" aria-label="Mute sound" title="Sound">
+              <img id="hudMuteIcon" data-ui="soundOn" alt="">
+            </button>
+            <button class="btn" type="button" id="hudStop">✕ Stop</button>
+          </span>
+        </div>
+
+        <div class="editor-stage" id="stageBox">
+          <canvas id="editor" tabindex="0" aria-label="Level editor canvas"></canvas>
+          <canvas id="playCanvas" hidden aria-label="Level play canvas. Drag to aim and release to fire."></canvas>
+          <div class="stage-note" id="stageNote"><strong>MADE BY YOU</strong> · click to place a balloon</div>
+
+          <div class="overlay" id="playOverlay" role="dialog" aria-modal="true" aria-labelledby="playOverlayTitle" aria-describedby="playOverlayText" hidden>
+            <div class="overlay-card">
+              <img class="overlay-emoji" id="playEmoji" alt="">
+              <div class="overlay-band" id="playOverlayBand">
+                <h3 id="playOverlayTitle">FAIL</h3>
+              </div>
+              <p id="playOverlayText"></p>
+              <div class="overlay-actions">
+                <button class="btn btn-primary" id="overlayRetry" type="button">Try again</button>
+                <button class="btn" id="overlayEdit" type="button">Back to editing</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-line">
+          <input class="editor-name" id="levelName" maxlength="40" value="My new level" aria-label="Level name">
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span id="objectCount">3 balloons · 0 walls · 0 spikes</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span id="saveState">Not saved yet</span>
+        </div>
+      </div>
+
+      <div class="maker-footer">
+        <a class="btn" href="./">← Original game</a>
+        <a class="btn" href="ai-levels.html">AI level pack</a>
+        <span class="spacer"></span>
+        <span class="tagline" id="draftState">Draft kept in this browser</span>
+      </div>
+    </section>
+
+    <!-- ============ my levels ============ -->
+    <aside class="maker-side" aria-label="My levels">
+      <div class="panel">
+        <h2>My levels</h2>
+        <div class="panel-body">
+          <div class="private-note">
+            <span class="lock" aria-hidden="true">🔒</span>
+            <div><strong>Only you can see these.</strong> They are saved in this browser, not uploaded or shared.</div>
+          </div>
+          <div class="my-levels" id="myLevels"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>How it works</h2>
+        <div class="panel-body">
+          <ul>
+            <li>Place balloons, walls and spikes. Move the launch spot.</li>
+            <li>Press <strong>Test play</strong>. One thorn must pop every balloon.</li>
+            <li>Press <strong>Save</strong>. Your level joins <strong>My levels</strong> with a “Made by you” mark.</li>
+            <li>Save again to update it. Use New to start another level.</li>
+            <li>Export gives you a text file. Import brings a level back.</li>
+          </ul>
+          <a class="btn" href="ai-levels.html">See 50 AI-made levels →</a>
+          <a class="btn" href="generator.html">Random level generator</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Good to know</h2>
+        <div class="panel-body good-note">
+          The thorn bounces off the field edge and every wall. A spike ends the shot.
+          Smaller balloons and more walls make a level harder.
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div class="modal" id="ioModal" hidden aria-modal="true" role="dialog" aria-labelledby="ioTitle">
+  <div class="modal-card">
+    <h2 id="ioTitle">Export / import</h2>
+    <p>Copy the text to keep a level, or paste a level here to import it. Only you decide where it goes.</p>
+    <textarea id="ioText" spellcheck="false" aria-label="Level JSON"></textarea>
+    <div class="modal-actions" style="justify-content:space-between">
+      <div style="display:flex;gap:7px;flex-wrap:wrap">
+        <button class="btn" type="button" id="ioCurrent">Current level</button>
+        <button class="btn" type="button" id="ioAll">All my levels</button>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap">
+        <button class="btn" type="button" id="ioDownload">Download .json</button>
+        <button class="btn btn-mint" type="button" id="ioImport">Import</button>
+        <button class="btn" type="button" id="ioClose">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    Fan-made level maker for Thorn and Balloons. Your levels are private to this browser.
+    The game belongs to Hooda Math.
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="scripts/maker.js"></script>
+</body>
+</html>

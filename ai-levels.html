@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>50 AI levels — Thorn and Balloons (fan-made)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="50 fan-made Thorn and Balloons levels, made by AI with the original game's art. Not an official Hooda Math level pack.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="icons/icon-512.png">
+<link rel="stylesheet" href="fan.css">
+</head>
+<body>
+
+<header class="game-topbar">
+  <div class="wrap game-topbar-inner">
+    <a class="icon-btn top-home" href="./" aria-label="Back to the original game" title="Original game">
+      <img data-ui="back" alt="">
+    </a>
+    <a class="brand" href="ai-levels.html" aria-label="Thorn and Balloons fan levels">
+      <img class="brand-title" data-ui="title" alt="Thorn and Balloons">
+      <span class="brand-tag">Fan level studio</span>
+    </a>
+    <nav class="topnav" aria-label="Main">
+      <a href="ai-levels.html" aria-current="page">AI levels</a>
+      <a href="maker.html">Level maker</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ================= level pack ================= -->
+  <section id="packView" aria-labelledby="packTitle">
+    <h1 id="packTitle" class="sr-only">50 AI levels for Thorn and Balloons</h1>
+    <div class="wrap">
+      <div class="game-menu">
+        <div class="menu-stage">
+          <img class="menu-splash sp1" data-ui="splash1" alt="">
+          <img class="menu-splash sp2" data-ui="splash2" alt="">
+          <img class="menu-splash sp3" data-ui="splash3" alt="">
+          <img class="menu-splash sp4" data-ui="splash4" alt="">
+          <img class="menu-title" data-ui="title" alt="Thorn and Balloons">
+          <img class="menu-balloons" data-ui="balloons" alt="">
+          <button class="menu-play" id="continueBtn" type="button" aria-label="Play the AI level pack">
+            <img data-ui="play" alt="">
+          </button>
+        </div>
+
+        <aside class="menu-card" aria-label="Pack progress">
+          <div class="board" data-ui="board" aria-hidden="true"><span id="progressCount">0 / 50</span></div>
+          <p class="menu-kicker">Fan level pack</p>
+          <p>
+            <strong>50 new levels, made by AI.</strong> They use the game's own balloons, walls,
+            spikes and backgrounds. Every level is marked <strong>AI MADE</strong> and checked so
+            one clever thorn shot can clear it.
+          </p>
+          <div class="progress" role="progressbar" aria-label="Fan levels cleared" aria-valuemin="0" aria-valuemax="50" id="progressWrap"><span id="progressBar"></span></div>
+          <div class="mini-row">
+            <span>50 levels</span>
+            <span>·</span>
+            <span>1 thorn per try</span>
+            <span>·</span>
+            <span>Saved in this browser</span>
+          </div>
+          <p class="menu-kicker" style="text-transform:none;letter-spacing:.02em;font-size:11px">
+            Tap the green play arrow, or choose a level below.
+          </p>
+        </aside>
+      </div>
+
+      <div class="select-head">
+        <div class="board small" data-ui="board" aria-hidden="true"><span>LEVEL SELECT</span></div>
+        <div class="filters" id="filters" role="group" aria-label="Filter levels">
+          <button class="chip" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" data-filter="easy" aria-pressed="false">Easy</button>
+          <button class="chip" data-filter="medium" aria-pressed="false">Medium</button>
+          <button class="chip" data-filter="hard" aria-pressed="false">Hard</button>
+          <button class="chip" data-filter="cleared" aria-pressed="false">Cleared</button>
+          <span class="count" id="filterCount">50 levels</span>
+        </div>
+      </div>
+
+      <div class="level-grid" id="levelGrid" aria-live="polite"></div>
+
+      <p class="fineprint">
+        Fan content, not an official game. These 50 levels are AI-made, not by Hooda Math.
+        The original 90 levels are unchanged at <a href="./">the original game</a>.
+        Want to build your own? Open the <a href="maker.html">level maker</a>.
+        The old <a href="generator.html">random generator</a> still works too.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= play ================= -->
+  <section id="playView" class="play-screen" hidden aria-labelledby="playName">
+    <div class="play-hud">
+      <button class="icon-btn" id="backBtn" type="button" aria-label="Back to all levels" title="All levels">
+        <img data-ui="home" alt="">
+      </button>
+      <div class="board play-board" data-ui="board"><span id="playName">LEVEL 1</span></div>
+      <button class="icon-btn" id="soundBtn" type="button" aria-label="Mute sound" title="Sound">
+        <img id="soundIcon" data-ui="soundOn" alt="">
+      </button>
+    </div>
+
+    <div class="play-sub">
+      <span class="badge badge-ai">AI made</span>
+      <span id="playMeta">Loading…</span>
+      <span id="balloonLeft">0 balloons</span>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="stage" id="stage">
+        <canvas id="game" aria-label="Fan level play area. Drag to aim and release to fire the thorn."></canvas>
+
+        <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="overlayTitle" aria-describedby="overlayText" hidden>
+          <div class="overlay-scene">
+            <img class="overlay-emoji" id="overlayEmoji" alt="">
+            <div class="overlay-band" id="overlayBand">
+              <h3 id="overlayTitle">FAIL</h3>
+            </div>
+            <p id="overlayText"></p>
+            <div class="overlay-actions">
+              <button class="gbtn gbtn-pink" id="overlayMain" type="button">
+                <img id="overlayMainIcon" alt="">
+                <span id="overlayMainLabel">Try again</span>
+              </button>
+              <button class="gbtn gbtn-light" id="overlayBack" type="button">All levels</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="play-controls">
+        <button class="icon-btn" id="prevBtn" type="button" aria-label="Previous level" title="Previous level">
+          <img data-ui="left" alt="">
+        </button>
+        <button class="icon-btn" id="retryBtn" type="button" aria-label="Restart level" title="Restart level">
+          <img data-ui="refresh" alt="">
+        </button>
+        <button class="icon-btn" id="nextBtn" type="button" aria-label="Next level" title="Next level">
+          <img data-ui="right" alt="">
+        </button>
+      </div>
+
+      <p class="play-hint">
+        <span><kbd>Drag</kbd> to aim, release to fire</span>
+        <span><kbd>Arrow keys</kbd> turn the aim</span>
+        <span><kbd>Space</kbd> fire</span>
+        <span><kbd>R</kbd> restart</span>
+        <span><kbd>Esc</kbd> back to levels</span>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    Fan-made for fun. Thorn and Balloons belongs to Hooda Math. These 50 levels are AI-made fan content
+    and are not official levels.
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="scripts/ai-levels.js"></script>
+</body>
+</html>

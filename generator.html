@@ -6,78 +6,114 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="icons/icon-512.png">
 <style>
-  :root { color-scheme: dark; }
+  :root { color-scheme: light; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; }
+  html, body { margin: 0; min-height: 100%; }
   body {
-    background: #101014; color: #f4f4f6;
-    font: 15px/1.5 -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-    display: flex; flex-direction: column;
+    background: #eef7ff url("images/tiledbackground-sheet0.webp") center / cover fixed no-repeat;
+    color: #2b315c;
+    font: 15px/1.5 ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    display: flex; flex-direction: column; min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
   }
   header {
-    display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center;
-    padding: .7rem 1rem; background: #16161d; border-bottom: 1px solid #26262f;
+    display: flex; flex-wrap: wrap; gap: .65rem .9rem; align-items: center;
+    padding: .6rem 1rem; background: rgba(255, 255, 255, 0.82);
+    border-bottom: 3px solid rgba(112, 143, 245, 0.28); backdrop-filter: blur(12px);
+    position: sticky; top: 0; z-index: 10;
   }
-  h1 { font-size: 1rem; margin: 0; font-weight: 700; }
+  .iconback { width: 40px; height: 40px; background: center / contain no-repeat; border-radius: 12px; flex: none; }
+  .brand { display: flex; align-items: center; text-decoration: none; }
+  .brand img { width: 200px; height: auto; aspect-ratio: 5 / 1; display: block; mix-blend-mode: multiply; }
+  h1 { font-size: .95rem; margin: 0; font-weight: 900; color: #2b315c; white-space: nowrap; }
   h1 .tag {
-    background: #7a1496; color: #fff; font-size: .62rem; letter-spacing: .06em;
-    padding: .18rem .45rem; border-radius: 999px; margin-left: .45rem; vertical-align: middle;
+    background: linear-gradient(#ffc94f, #ffad2e); color: #4b2e00; font-size: .55rem; letter-spacing: .06em;
+    padding: .18rem .45rem; border-radius: 5px; margin-left: .45rem; vertical-align: middle;
   }
-  header a { color: #ffe066; }
+  .hlink {
+    color: #2d52c4; font-weight: 900; text-decoration: none; font-size: 12px;
+    padding: 6px 9px; border: 2px solid rgba(112, 143, 245, 0.35); border-radius: 9px; background: #fff;
+  }
+  .hlink:hover { border-color: #708ff5; background: #f8fbff; }
   .spacer { flex: 1; }
-  label { font-size: .85rem; color: #b9b9c6; display: flex; gap: .4rem; align-items: center; }
+  label { font-size: .8rem; color: #56638f; display: flex; gap: .4rem; align-items: center; font-weight: 900; }
   input[type=number] {
-    width: 5.2rem; padding: .35rem .45rem; background: #0c0c11; color: #fff;
-    border: 1px solid #33333f; border-radius: .4rem; font: inherit;
+    width: 5.2rem; padding: .35rem .45rem; background: #fff; color: #2b315c;
+    border: 2px solid #c4d4fb; border-radius: 8px; font: inherit; font-weight: 700;
   }
   button {
-    font: inherit; font-weight: 600; padding: .42rem .8rem; border-radius: .45rem;
-    border: 1px solid #3a3a48; background: #22222c; color: #fff; cursor: pointer;
+    font: inherit; font-weight: 900; padding: .45rem .8rem; border-radius: 10px;
+    border: 2px solid #b9cbfa; background: #fff; color: #3c4e86; cursor: pointer;
+    box-shadow: 0 2px 0 #d7e1fc; display: inline-flex; align-items: center; gap: 6px;
   }
-  button:hover { background: #2c2c39; }
-  button.primary { background: #7a1496; border-color: #a038bf; }
-  button.primary:hover { background: #8d1cab; }
+  button:hover { background: #f8fbff; border-color: #96aff8; }
+  button.primary { background: linear-gradient(#8ee26a, #64cc39); border-color: #3f9e22; color: #163b08; box-shadow: 0 3px 0 #327c19; }
+  button.primary:hover { background: linear-gradient(#9aeb77, #6bd441); }
+  .btnicon { width: 17px; height: 17px; object-fit: contain; }
   main { flex: 1; display: flex; min-height: 0; }
-  .stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: .8rem; min-width: 0; }
+  .stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 1rem; min-width: 0; }
   canvas {
-    width: 100%; max-width: min(100%, calc((100vh - 8.6rem) * 16 / 9));
-    aspect-ratio: 16 / 9; background: #0a0a0e; border-radius: .6rem;
-    border: 1px solid #26262f; touch-action: none;
+    width: 100%; max-width: min(100%, calc((100vh - 9.5rem) * 16 / 9));
+    aspect-ratio: 16 / 9; background: #eaf5ff; border: 4px solid #708ff5;
+    border-radius: 16px; box-shadow: 0 7px 0 rgba(64, 92, 190, 0.24), 0 16px 34px rgba(50, 70, 140, 0.14);
+    touch-action: none;
   }
   aside {
-    width: 20rem; flex: 0 0 20rem; border-left: 1px solid #26262f; background: #131319;
-    padding: .9rem; overflow: auto;
+    width: 21rem; flex: 0 0 21rem; align-self: stretch; margin: 1rem 1rem 1rem 0;
+    padding: 14px; background: #fff; border: 3px solid #708ff5; border-radius: 16px;
+    box-shadow: 0 5px 0 rgba(64, 92, 190, 0.18); overflow: auto;
   }
-  aside h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: #8f8f9e; margin: 0 0 .6rem; }
-  .levels { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.1rem, 1fr)); gap: .4rem; }
-  .levels button { padding: .45rem 0; font-weight: 700; }
-  .levels button[aria-current="true"] { background: #7a1496; border-color: #a038bf; }
-  .status { color: #b9b9c6; font-size: .85rem; margin: .8rem 0; min-height: 2.6em; }
-  .hint { color: #8f8f9e; font-size: .78rem; margin-top: 1rem; }
-  details { margin-top: .9rem; border-top: 1px solid #26262f; padding-top: .7rem; }
-  summary { cursor: pointer; color: #b9b9c6; font-size: .85rem; }
+  aside h2 {
+    font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: #fff;
+    margin: -14px -14px 12px; padding: 9px 14px;
+    background: linear-gradient(#8da8ff, #5b7bf0); border-radius: 12px 12px 0 0;
+  }
+  .levels { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.9rem, 1fr)); gap: .4rem; }
+  .levels button { padding: .42rem 0; font-weight: 900; border-radius: 8px; box-shadow: 0 2px 0 #d7e1fc; justify-content: center; }
+  .levels button[aria-current="true"] { background: linear-gradient(#7f9dff, #5b7bf0); border-color: #3d5dcb; color: #fff; box-shadow: 0 2px 0 #3450b8; }
+  .status { color: #4c5b88; font-size: 12.5px; font-weight: 700; margin: .8rem 0; min-height: 2.6em; }
+  .hint { color: #6372a2; font-size: 11.5px; line-height: 1.5; margin-top: 1rem; }
+  details { margin-top: .9rem; border-top: 1px solid #e4ebfb; padding-top: .7rem; }
+  summary { cursor: pointer; color: #405493; font-size: 12px; font-weight: 800; }
   textarea {
-    width: 100%; height: 7rem; margin-top: .5rem; background: #0c0c11; color: #cfcfe0;
-    border: 1px solid #33333f; border-radius: .4rem; font: .72rem/1.4 ui-monospace, Menlo, monospace;
+    width: 100%; height: 7rem; margin-top: .5rem; background: #f8fbff; color: #2b315c;
+    border: 2px solid #c9d8fc; border-radius: 9px; font: .7rem/1.4 ui-monospace, Menlo, monospace;
     padding: .45rem; resize: vertical;
   }
   .row { display: flex; gap: .4rem; margin-top: .45rem; flex-wrap: wrap; }
   @media (max-width: 900px) {
     main { flex-direction: column; }
-    aside { width: auto; flex: 0 0 auto; border-left: 0; border-top: 1px solid #26262f; }
+    aside { width: auto; flex: 0 0 auto; margin: 0 1rem 1rem; }
+    .brand img { width: 170px; }
+  }
+  @media (max-width: 560px) {
+    body { background-attachment: scroll; }
+    header { gap: .45rem .6rem; padding: .5rem .65rem; }
+    .brand img { display: none; }
+    h1 { font-size: .86rem; }
+    h1 .tag { display: none; }
+    .hlink { font-size: 11px; padding: 5px 7px; }
+    .iconback { width: 34px; height: 34px; }
+    .stage { padding: .6rem; }
+    aside { margin: 0 .6rem .6rem; }
+    label { font-size: 11px; }
   }
 </style>
 </head>
 <body>
 <header>
-  <h1>Level Generator<span class="tag">UNOFFICIAL / FAN-MADE</span></h1>
+  <a class="iconback" href="./" data-ui="back" aria-label="Original game" title="Original game"></a>
+  <a class="brand" href="./" aria-label="Thorn and Balloons"><img data-ui="title" alt="Thorn and Balloons"></a>
+  <h1>Level Generator<span class="tag">FAN-MADE</span></h1>
   <span class="spacer"></span>
   <label>How many levels
     <input id="count" type="number" min="1" max="500" step="1" value="20">
   </label>
-  <button id="generate" class="primary">Generate</button>
+  <button id="generate" class="primary"><img class="btnicon" data-ui="play" alt="">Generate</button>
   <button id="clear">Clear mine</button>
-  <a href="./">Original game</a>
+  <a class="hlink" href="ai-levels.html">AI levels</a>
+  <a class="hlink" href="maker.html">Level maker</a>
+  <a class="hlink" href="./">Original game</a>
 </header>
 
 <main>
@@ -113,6 +149,45 @@
   const STEP = 1.6;              // distance moved per simulation step
   const MAX_STEPS = 2400;        // guards against endless loops
   const LAUNCHER = { x: 70, y: H - WALL - 46 };
+
+  // ---------- real game art ----------
+  const art = { ready: false, bg: new Image(), props: new Image(), b0: new Image(), b2: new Image() };
+  let artLoaded = 0;
+  const ART_FILES = [
+    ["bg", "images/tiledbackground-sheet0.webp"],
+    ["props", "images/shared-0-sheet2.webp"],
+    ["b0", "images/balloon-sheet0.webp"],
+    ["b2", "images/balloon-sheet2.webp"],
+  ];
+  for (const [key, src] of ART_FILES) {
+    art[key].onload = art[key].onerror = () => {
+      artLoaded += 1;
+      if (artLoaded === ART_FILES.length) art.ready = true;
+    };
+    art[key].src = src;
+  }
+  const BALLOON_FRAMES = [
+    [1, 1, "b0"], [257, 1, "b0"], [1, 257, "b0"], [257, 257, "b0"],
+    [1, 1, "b2"], [257, 1, "b2"], [1, 257, "b2"], [257, 257, "b2"],
+  ];
+
+  function drawBalloon(b, i) {
+    if (!art.ready) {
+      ctx.fillStyle = "#e46bd0";
+      ctx.beginPath(); ctx.arc(b[0], b[1], b[2], 0, Math.PI * 2); ctx.fill();
+      return;
+    }
+    const [sx, sy, sheet] = BALLOON_FRAMES[i % 8];
+    const img = art[sheet];
+    const draw = b[2] * 2.6;
+    ctx.save();
+    ctx.fillStyle = "rgba(54,61,120,.10)";
+    ctx.beginPath();
+    ctx.ellipse(b[0], b[1] + b[2] * 0.86, b[2] * 0.74, b[2] * 0.17, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.drawImage(img, sx, sy, 240, 240, b[0] - draw / 2, b[1] - draw / 2, draw, draw);
+    ctx.restore();
+  }
 
   // ---------- deterministic RNG ----------
   function mulberry32(a) {
@@ -314,46 +389,69 @@
   function draw() {
     const lvl = currentLevel();
     ctx.clearRect(0, 0, W, H);
-    const grad = ctx.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0, "#151527"); grad.addColorStop(1, "#0d0d16");
-    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+    if (art.ready) {
+      ctx.drawImage(art.bg, 0, 0, W, H);
+    } else {
+      ctx.fillStyle = "#eaf5ff";
+      ctx.fillRect(0, 0, W, H);
+    }
 
-    // walls
-    ctx.fillStyle = "#2b2b3a";
-    ctx.fillRect(0, 0, W, WALL);
-    ctx.fillRect(0, H - WALL, W, WALL);
-    ctx.fillRect(0, 0, WALL, H);
-    ctx.fillRect(W - WALL, 0, WALL, H);
+    // Soft field outline, matching the fan levels' playfield.
+    ctx.save();
+    ctx.strokeStyle = "rgba(65,100,200,.24)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(WALL, WALL, W - WALL * 2, H - WALL * 2, 14);
+    ctx.stroke();
+    ctx.restore();
 
     if (lvl) {
-      ctx.fillStyle = "#3a3a4d";
       for (const r of lvl.blockers) {
-        ctx.beginPath();
-        ctx.roundRect(r[0], r[1], r[2], r[3], 6);
-        ctx.fill();
+        ctx.save();
+        ctx.fillStyle = "rgba(53,87,190,.16)";
+        ctx.beginPath(); ctx.roundRect(r[0] + 3, r[1] + 5, r[2], r[3], 7); ctx.fill();
+        const grad = ctx.createLinearGradient(r[0], r[1], r[0], r[1] + Math.min(r[3], 120));
+        grad.addColorStop(0, "#5b87f8"); grad.addColorStop(1, "#3d6df0");
+        ctx.fillStyle = grad;
+        ctx.beginPath(); ctx.roundRect(r[0], r[1], r[2], r[3], 7); ctx.fill();
+        ctx.lineWidth = 4; ctx.strokeStyle = "#2d55c7";
+        ctx.beginPath(); ctx.roundRect(r[0] + 2, r[1] + 2, r[2] - 4, r[3] - 4, 6); ctx.stroke();
+        if (r[3] > 18) {
+          ctx.fillStyle = "rgba(255,255,255,.2)";
+          ctx.beginPath(); ctx.roundRect(r[0] + 6, r[1] + 5, r[2] - 12, Math.min(6, r[3] * 0.16), 4); ctx.fill();
+        }
+        ctx.restore();
       }
 
       lvl.balloons.forEach((b, i) => {
-        if (popped[i]) return;
-        const g = ctx.createRadialGradient(b[0] - b[2] / 3, b[1] - b[2] / 3, b[2] / 5, b[0], b[1], b[2]);
-        g.addColorStop(0, "#ffd1f6"); g.addColorStop(0.45, "#e46bd0"); g.addColorStop(1, "#8b2f8f");
-        ctx.fillStyle = g;
-        ctx.beginPath(); ctx.arc(b[0], b[1], b[2], 0, Math.PI * 2); ctx.fill();
+        if (!popped[i]) drawBalloon(b, i);
       });
     }
 
-    // launcher
-    ctx.fillStyle = "#7ee081";
-    ctx.beginPath(); ctx.arc(LAUNCHER.x, LAUNCHER.y, 12, 0, Math.PI * 2); ctx.fill();
+    // Launcher ring and the real thorn.
+    ctx.save();
+    ctx.fillStyle = "rgba(255,255,255,.62)";
+    ctx.strokeStyle = "rgba(47,85,199,.45)";
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(LAUNCHER.x, LAUNCHER.y, 24, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    ctx.restore();
+    if (art.ready) {
+      ctx.save();
+      ctx.translate(LAUNCHER.x, LAUNCHER.y);
+      ctx.rotate(-0.25);
+      ctx.drawImage(art.props, 71, 385, 64, 64, -15, -15, 30, 30);
+      ctx.restore();
+    }
 
-    // aim guide
     if (phase === "aim") {
       ctx.save();
-      ctx.strokeStyle = "rgba(255,255,255,.35)";
-      ctx.setLineDash([7, 9]); ctx.lineWidth = 2;
+      ctx.strokeStyle = "rgba(47,85,199,.5)";
+      ctx.lineCap = "round";
+      ctx.setLineDash([2, 15]); ctx.lineWidth = 4;
       ctx.beginPath();
-      ctx.moveTo(LAUNCHER.x, LAUNCHER.y);
-      ctx.lineTo(LAUNCHER.x + Math.cos(aimAngle) * 150, LAUNCHER.y + Math.sin(aimAngle) * 150);
+      ctx.moveTo(LAUNCHER.x + Math.cos(aimAngle) * 30, LAUNCHER.y + Math.sin(aimAngle) * 30);
+      ctx.lineTo(LAUNCHER.x + Math.cos(aimAngle) * 220, LAUNCHER.y + Math.sin(aimAngle) * 220);
       ctx.stroke();
       ctx.restore();
     }
@@ -362,10 +460,12 @@
       ctx.save();
       ctx.translate(thorn.x, thorn.y);
       ctx.rotate(thorn.steps * 0.3);
-      ctx.fillStyle = "#b6ff7a";
-      ctx.beginPath();
-      ctx.moveTo(0, -8); ctx.lineTo(6, 7); ctx.lineTo(-6, 7);
-      ctx.closePath(); ctx.fill();
+      if (art.ready) {
+        ctx.drawImage(art.props, 71, 385, 64, 64, -14, -14, 28, 28);
+      } else {
+        ctx.fillStyle = "#5b7bf0";
+        ctx.beginPath(); ctx.moveTo(0, -8); ctx.lineTo(6, 7); ctx.lineTo(-6, 7); ctx.closePath(); ctx.fill();
+      }
       ctx.restore();
     }
   }
@@ -448,6 +548,10 @@
   resetLevel();
   loop();
 })();
+</script>
+<script type="module">
+  import { applyUi } from "./scripts/fan-ui.js";
+  applyUi(document).catch((err) => console.error(err));
 </script>
 </body>
 </html>
